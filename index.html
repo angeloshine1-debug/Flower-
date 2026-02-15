@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@font-face{
+  font-family:TheMagicCastle;
+  src:url("TheMagicCastle.ttf");
+}
+body{
+margin:10; 
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius: 15px;
+background-color:#8b0000;
+font-family:TheMagicCastle;
+}
+.box {
+  border: 2px #fde8b5;   /* box outline */
+  padding: 20px;            /* space inside */
+  width: 200px;             /* box width */
+border-radius:15px;
+  background-color:#fde8b5;
+  color:brown;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  font-size:clamp(18px,4vw28px);
+}
+  .heart{
+ position:absolute;
+ bottom:0;
+ animation: floatUp linear forwards;
+ filter: drop-shadow(0 0 6px hotpink);
+}
+
+@keyframes floatUp{
+ from{ transform:translateY(0); opacity:1;}
+ to{ transform:translateY(-200px); opacity:0;}
+}
+}
+</style>
+</head>
+
+<body>
+  <audio id="music" loop>
+ <source src="love.mp3" type="audio/mpeg">
+</audio>
+  <a href="flower.html" style="text-decoration:none;">
+
+<div class="box" id="box">
+  Click here
+</div>
+</a>
+
+<script>
+let started=false;
+
+document.addEventListener("click",()=>{
+
+ if(started) return;
+ started=true;
+
+ const music=document.getElementById("music");
+ music.currentTime=42;
+ music.play();
+
+});
+const box = document.getElementById("box");
+
+setInterval(()=>{
+ const heart = document.createElement("div");
+ heart.className = "heart";
+
+ const emojis = ["💗","💖","💕","❤️"];
+ heart.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+ heart.style.left = Math.random()*200 + "px";
+ heart.style.fontSize = (10 + Math.random()*20) + "px";
+ heart.style.animationDuration = (3 + Math.random()*4) + "s";
+
+ box.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),7000);
+
+},200);   // every 0.2 sec (LOTS of hearts)
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <style>
+ @font-face{
+ font-family: Magic;
+ src:url("TheMagicCastle.ttf");
+}
+
+
+body{
+ margin:0;
+ height:100vh;
+ background:#8b0000;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-shadow: 0 0 10px pink;
+}
+
+/* center text */
+.title{
+ position:absolute;
+ top:40%;
+ color:#fff;
+ font-size:clamp(28px,6vw,60px);
+ font-family:Magic;
+ z-index:10;
+ text-shadow:0 0 10px;
+ text-align:center;
+}
+
+/* floating flowers */
+.flower{
+ position:absolute;
+ bottom:-20px;
+ animation: rise linear forwards;
+ filter:drop-shadow(0 0 10px hotpink);
+}
+
+@keyframes rise{
+ from{ transform:translateY(0); opacity:1;}
+ to{ transform:translateY(-110vh); opacity:0;}
+}
+
+/* burst flowers */
+.burst{
+ position:absolute;
+ animation: burst 1.2s forwards;
+ filter:drop-shadow(0 0 10px hotpink);
+}
+
+@keyframes burst{
+ from{ transform:scale(0); opacity:1;}
+ to{ transform:translate(var(--x),var(--y)) scale(1); opacity:0;}
+}
+.flowerBox{
+ position:absolute;
+ z-index:20;
+ padding:20px 30px;
+ background:#fde8b5;
+ border-radius:20px;
+ color:brown;
+ font-family:Magic;
+ font-size:clamp(20px,4vw,36px);
+ text-align:center;
+ box-shadow:0 0 25px hotpink;
+}
+
+.flowerBox span{
+ font-size:14px;
+ opacity:.7;
+}
+</style>
+</head>
+
+<body>
+ <audio id="music" loop>
+ <source src="love.mp3" type="audio/mpeg">
+</audio>
+<div class="flowerBox">
+  Flowers for you<br>
+  <span>(click on the screen)</span>
+</div>
+<script>
+
+let started=false;
+
+document.addEventListener("click",()=>{
+
+ if(started) return;
+ started=true;
+
+ const music=document.getElementById("music");
+ music.currentTime=56;
+ music.play();
+
+});
+
+// floating flowers
+const flowers=["🌸","🌹","🌼","💐"];
+
+setInterval(()=>{
+
+ const f=document.createElement("div");
+ f.className="flower";
+ f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+ f.style.left=Math.random()*100+"vw";
+ f.style.fontSize=(20+Math.random()*40)+"px";
+ f.style.animationDuration=(5+Math.random()*5)+"s";
+
+ document.body.appendChild(f);
+
+ setTimeout(()=>f.remove(),10000);
+
+},25);
+
+// tap burst
+document.addEventListener("click",(e)=>{
+
+ for(let i=0;i<20;i++){
+
+  const b=document.createElement("div");
+  b.className="burst";
+  b.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+  b.style.left=e.clientX+"px";
+  b.style.top=e.clientY+"px";
+
+  b.style.setProperty("--x",(Math.random()*200-100)+"px");
+  b.style.setProperty("--y",(Math.random()*200-100)+"px");
+
+  document.body.appendChild(b);
+
+  setTimeout(()=>b.remove(),1200);
+
+ }
+
+});
+const box = document.getElementById("box");
+
+setInterval(()=>{
+ const heart = document.createElement("div");
+ heart.className = "heart";
+
+ const emojis = ["💗","💖","💕","❤️"];
+ heart.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+ heart.style.left = Math.random()*200 + "px";
+ heart.style.fontSize = (10 + Math.random()*20) + "px";
+ heart.style.animationDuration = (3 + Math.random()*4) + "s";
+
+ box.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),7000);
+
+},200); 
+
+</script>
+
+</body>
+</html>
